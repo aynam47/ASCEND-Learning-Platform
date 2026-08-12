@@ -1,47 +1,61 @@
-# ASCEND Project
+# ASCEND – Learning Platform
 
-## Project Structure
-- **ascend-ui/**: Frontend user interface (HTML/CSS/JS).
-- **backend/**: Flask backend application and database.
+ASCEND is a Python Flask-based learning platform designed to help students explore learning opportunities, connect with mentors, ask questions, and follow personalized learning roadmaps.
 
-## How to Run
+## ✨ Features
 
-### 1. Backend Setup
-The backend handles the database and API logic.
+- Student registration and login
+- Student dashboard and profile
+- Ask and view questions
+- Mentor and student interaction
+- Mentorship requests
+- Learning roadmaps
+- Career exploration
+- Alumni section
+- Admin dashboard and user management
+- Backend API and database support
 
-1.  Open a terminal and navigate to the `backend` directory:
-    ```bash
-    cd backend
-    ```
+## 🛠️ Technologies Used
 
-2.  (Optional) Create and activate a virtual environment:
-    ```bash
-    # Windows
-    python -m venv venv
-    venv\Scripts\activate
-    ```
+### Frontend
+- HTML
+- CSS
+- JavaScript
 
-3.  Install dependencies:
-    ```bash
-    pip install -r requirements.txt
-    ```
+### Backend
+- Python
+- Flask
+- Flask-SQLAlchemy
+- Flask-Migrate
+- Flask-Login
+- Flask-CORS
 
-4.  Initialize the database (if not already done):
-    ```bash
-    python init_db.py
-    ```
+### Database
+- SQLite
+- SQLAlchemy
 
-5.  Run the server:
-    ```bash
-    python app.py
-    ```
-    The server will start at `http://127.0.0.1:5000`.
+## 📁 Project Structure
 
-### 2. Frontend Setup
-The frontend currently consists of static pages.
-
-1.  Navigate to the `ascend-ui` folder.
-2.  Open `index.html` in your web browser to view the Landing Page.
-3.  Click "Sign In" to see the Login Page.
-
-*Note: Currently, the frontend is static and does not yet communicate with the backend API.*
+```text
+ASCEND/
+│
+├── ascend-ui/
+│   ├── css/
+│   ├── js/
+│   ├── *.html
+│   └── README.md
+│
+├── backend/
+│   ├── migrations/
+│   ├── routes/
+│   │   ├── api.py
+│   │   └── auth.py
+│   ├── app.py
+│   ├── config.py
+│   ├── models.py
+│   ├── init_db.py
+│   ├── seed_db.py
+│   └── requirements.txt
+│
+├── .gitignore
+└── README.md
