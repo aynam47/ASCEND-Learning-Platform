@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor Dashboard - ASCEND</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/header-style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/include-components.js"></script>
+    <style>
+        /* Animation Keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Page Title with Gradient Shimmer */
+        .page-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem !important;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff 20%, #4DA3FF 40%, #4DA3FF 60%, #fff 80%);
+            background-size: 200% auto;
+            color: #fff;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 0.6s ease-out forwards, shine 4s linear infinite;
+            letter-spacing: 1px;
+        }
+
+        /* Staggered Sections */
+        .page-header {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .stats-grid {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.1s forwards;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-main-col {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.2s forwards;
+        }
+
+        .dashboard-side-col {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.3s forwards;
+        }
+
+        /* Enhanced Stats Cards */
+        .stats-card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-3px) scale(1.01);
+            background: rgba(30, 41, 59, 0.6);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats-card:hover::before {
+            opacity: 1;
+        }
+
+        .stats-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: transform 0.3s ease;
+        }
+
+        .stats-card:hover .stats-card-icon {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .stats-card-icon.blue {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+        }
+
+        .stats-card-icon.green {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
+        }
+
+        .stats-card-icon.purple {
+            background: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.1);
+        }
+
+        .stats-card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .stats-card-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .stats-card-label {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Quick Actions */
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .action-card:hover {
+            background: rgba(var(--primary-rgb), 0.1);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .action-card i {
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+        }
+
+        .dashboard-grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .activity-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 0.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+
+        #debugStatus {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(0, 255, 0, 0.1);
+            /* Visible debug */
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #fff;
+            display: none;
+            /* Hidden after debug */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div id="sidebar-placeholder" data-src="mentor-sidebar.html"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="dashboard-nav-group">
+            <a href="mentor-dashboard.html" class="sidebar-nav-item active">
+                <i data-lucide="layout-dashboard" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="contact.html" class="sidebar-nav-item ">
+                <i data-lucide="mail" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+                <span>Contact Us</span>
+            </a>
+            <a href="about.html" class="sidebar-nav-item ">
+                <i data-lucide="info" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+                <span>About Us</span>
+            </a>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1.5rem;">
+            <button onclick="window.location.href='mentor-messages.html'"
+                style="background: none; border: none; color: var(--text-secondary); cursor: pointer; padding: 0.5rem; display: flex; align-items: center; transition: color 0.2s;">
+                <i data-lucide="message-square" style="width: 20px; height: 20px;"></i>
+            </button>
+            <div class="header-user" onclick="window.location.href='mentor-profile.html'" style="cursor: pointer;">
+                <div class="header-user-info">
+                    <div class="header-user-name">Mentor Name</div>
+                    <div class="header-user-role">Mentor</div>
+                </div>
+                <div class="avatar avatar-md">ME</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-layout">
+        <div class="page-container">
+            <div class="main-content">
+                <div class="page-header">
+                    <h1 class="page-title">Welcome, <span id="mentorNamePlaceholder">Mentor</span></h1>
+                    <p class="text-secondary">Track your impact and manage mentorship requests.</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid" style="margin-bottom: 2rem;">
+                    <div class="stats-card" onclick="window.location.href='mentor-all-questions.html'">
+                        <div class="stats-card-icon blue">
+                            <i data-lucide="message-square" style="width: 24px; height: 24px; stroke-width: 1.5;"></i>
+                        </div>
+                        <div class="stats-card-content">
+                            <div class="stats-card-value" id="statPending">0</div>
+                            <div class="stats-card-label">Answer pending</div>
+                        </div>
+                    </div>
+
+                    <div class="stats-card" onclick="window.location.href='mentorship-requests.html'">
+                        <div class="stats-card-icon green">
+                            <i data-lucide="inbox" style="width: 24px; height: 24px; stroke-width: 1.5;"></i>
+                        </div>
+                        <div class="stats-card-content">
+                            <div class="stats-card-value" id="statRequests">0</div>
+                            <div class="stats-card-label">Requests</div>
+                        </div>
+                    </div>
+
+                    <div class="stats-card" onclick="window.location.href='mentor-mentees.html'">
+                        <div class="stats-card-icon purple">
+                            <i data-lucide="users" style="width: 24px; height: 24px; stroke-width: 1.5;"></i>
+                        </div>
+                        <div class="stats-card-content">
+                            <div class="stats-card-value" id="statConnections">0</div>
+                            <div class="stats-card-label">Connections</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column;">
+                    <div class="dashboard-main-col" style="width: 100%;">
+                        <!-- Quick Actions -->
+                        <div class="section-header">
+                            <h2 class="section-title">Quick Actions</h2>
+                        </div>
+                        <div class="quick-actions-grid">
+                            <div class="action-card" onclick="window.location.href='mentor-mentees.html'">
+                                <i data-lucide="message-square" width="24" height="24"></i>
+                                <div style="font-weight: 500; font-size: 0.9rem;">Message Mentees</div>
+                            </div>
+                            <div class="action-card" onclick="window.location.href='mentor-roadmaps.html'">
+                                <i data-lucide="plus-circle" width="24" height="24"></i>
+                                <div style="font-weight: 500; font-size: 0.9rem;">New Roadmap</div>
+                            </div>
+                        </div>
+
+                        <!-- Urgent Questions -->
+                        <div class="section-header">
+                            <h2 class="section-title">Urgent Student Questions <span
+                                    style="font-size: 0.8em; color: #FFD700; font-weight: normal; margin-left: 0.5rem;"><i
+                                        data-lucide="zap"
+                                        style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i>
+                                    High Priority</span></h2>
+                        </div>
+                        <div class="card" id="urgentQuestionsContainer"
+                            style="margin-bottom: 2rem; border-left: 4px solid #FFD700; max-height: 300px; overflow-y: auto;">
+                            <p
+                                style="padding: 2.5rem; text-align: center; color: var(--text-secondary); font-style: italic;">
+                                Loading urgent questions...</p>
+                        </div>
+
+                        <!-- Recent Questions (Unanswered) -->
+                        <div class="section-header">
+                            <h2 class="section-title">Unanswered Student Questions</h2>
+                            <a href="mentor-all-questions.html" class="btn-link">View All</a>
+                        </div>
+                        <div class="card" id="questionsContainer"
+                            style="margin-bottom: 2rem; max-height: 300px; overflow-y: auto;">
+                            <p
+                                style="padding: 2.5rem; text-align: center; color: var(--text-secondary); font-style: italic;">
+                                Loading questions...</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-side-col">
+                        <div class="section-header">
+                            <h2 class="section-title">Recent Messages</h2>
+                        </div>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="activity-feed" id="recentMessagesFeed">
+                                    <p style="text-align: center; color: var(--text-secondary); padding: 1rem;">Loading
+                                        messages...</p>
+                                </div>
+                                <button class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 1.5rem;"
+                                    onclick="window.location.href='mentor-messages.html'">View All Messages</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Debug Output Box -->
+                <div id="debugStatus">
+                    <strong>System Status (Always Visible):</strong>
+                    <div id="debugMessages">Waiting for JS...</div>
+                </div>
+
+            </div>
+        </div> <!-- End page-container -->
+
+        <!-- Footer -->
+        <div id="footer-placeholder" data-src="dashboard-footer.html"></div>
+    </main>
+
+    <!-- Answer Modal -->
+    <div id="answerModal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+        <div
+            style="background: #1a1a1a; padding: 2rem; border-radius: 12px; width: 90%; max-width: 600px; border: 1px solid rgba(255,255,255,0.1);">
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">Answer Question</h2>
+            <div id="modalQuestionContent"
+                style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">
+                Loading question...
+            </div>
+            <form id="answerForm">
+                <input type="hidden" id="modalQuestionId">
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-primary);">Your
+                        Answer</label>
+                    <textarea id="answerContent"
+                        style="width: 100%; min-height: 150px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 1rem; border-radius: 8px;"
+                        placeholder="Write your helpful response here..." required></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" onclick="closeAnswerModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Answer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/navigation.js"></script>
+    <script>
+        // Global Error Handler
+        window.onerror = function (msg, url, lineNo, columnNo, error) {
+            const debugEl = document.getElementById('debugMessages');
+            if (debugEl) {
+                debugEl.innerHTML += `<div style="color: red; margin-top: 4px;">GLOBAL ERROR: ${msg} at line ${lineNo}</div>`;
+            }
+            return false;
+        };
+
+        // Debug helper
+        function logDebug(msg, isError = false) {
+            console.log("[Dashboard Debug]", msg);
+            const msgEl = document.getElementById('debugMessages');
+            if (msgEl) {
+                const color = isError ? '#ff6b6b' : '#00ff00';
+                msgEl.innerHTML += `<div style="color: ${color}; margin-top: 4px;">${new Date().toLocaleTimeString()}: ${msg}</div>`;
+            }
+        }
+
+        // Auth Check Helper
+        function checkAuth(response) {
+            if (response.status === 401 || response.status === 403) {
+                logDebug("Auth failed (401/403). Redirecting to login...", true);
+                localStorage.removeItem('auth_token');
+                localStorage.removeItem('user');
+                alert("Session expired. Please login again.");
+                window.location.href = 'login.html';
+                throw new Error("Unauthorized");
+            }
+            return response;
+        }
+
+        // Modal Functions
+        const modal = document.getElementById('answerModal');
+        const answerForm = document.getElementById('answerForm');
+
+        function openAnswerModal(questionId, questionContent) {
+            document.getElementById('modalQuestionId').value = questionId;
+            document.getElementById('modalQuestionContent').textContent = questionContent;
+            modal.style.display = 'flex';
+        }
+
+        function closeAnswerModal() {
+            modal.style.display = 'none';
+            answerForm.reset();
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeAnswerModal();
+        });
+
+        answerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const questionId = document.getElementById('modalQuestionId').value;
+            const content = document.getElementById('answerContent').value;
+            const token = localStorage.getItem('auth_token');
+
+            try {
+                const response = await fetch(`http://127.0.0.1:5000/api/questions/${questionId}/reply`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ content })
+                });
+
+                checkAuth(response);
+
+                if (response.ok) {
+                    alert('Answer submitted successfully!');
+                    closeAnswerModal();
+                    location.reload();
+                } else {
+                    const data = await response.json();
+                    alert(data.error || 'Failed to submit answer');
+                }
+            } catch (error) {
+                console.error('Error submitting answer:', error);
+                alert('An error occurred. Please try again.');
+            }
+        });
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Logout Logic (Using Event Delegation for Dynamically Loaded Sidebar)
+        document.addEventListener('click', function (e) {
+            if (e.target && (e.target.id === 'logoutBtn' || e.target.closest('#logoutBtn'))) {
+                localStorage.removeItem('auth_token');
+                localStorage.removeItem('user');
+                window.location.href = 'index.html';
+            }
+        });
+
+        const token = localStorage.getItem('auth_token');
+        const userStr = localStorage.getItem('user');
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            logDebug("Script started (Fixed Version). Token length: " + (token ? token.length : "None"));
+
+            if (!token) {
+                logDebug("No token found. Redirecting...");
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // User Info Setup
+            let user = null;
+            try {
+                if (userStr) {
+                    user = JSON.parse(userStr);
+                    const displayName = user.name || user.username || 'Mentor';
+                    document.getElementById('mentorNamePlaceholder').textContent = displayName;
+                    document.querySelector('.header-user-name').textContent = displayName;
+                    document.querySelector('.header-user .avatar').textContent = displayName.substring(0, 2).toUpperCase();
+                }
+            } catch (e) {
+                console.error("User parse error", e);
+            }
+
+            // 1. Fetch Dashboard Stats
+            logDebug("Fetching stats...");
+            try {
+                const dashboardResp = await fetch('http://127.0.0.1:5000/api/mentor/dashboard?t=' + Date.now(), {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                checkAuth(dashboardResp);
+
+                if (dashboardResp.ok) {
+                    const data = await dashboardResp.json();
+                    logDebug("Stats received");
+
+                    // Update Stats
+                    const statPending = document.getElementById('statPending');
+                    if (statPending) {
+                        // Use calculated total from backend if available, else fallback
+                        const pendingCount = (data.stats && data.stats.unanswered_questions !== undefined)
+                            ? data.stats.unanswered_questions
+                            : (data.questions ? data.questions.length : 0);
+                        statPending.textContent = pendingCount;
+                    }
+
+                    const statRequests = document.getElementById('statRequests');
+                    if (statRequests) statRequests.textContent = (data.stats && data.stats.requests !== undefined) ? data.stats.requests : 0;
+
+                    const statConnections = document.getElementById('statConnections');
+                    if (statConnections) statConnections.textContent = (data.stats && data.stats.mentees !== undefined) ? data.stats.mentees : 0;
+
+                } else {
+                    const errText = `Stats API Failed: ${dashboardResp.status} ${dashboardResp.statusText}`;
+                    logDebug(errText, true);
+                    console.error("Dashboard stats fetch failed");
+                }
+            } catch (error) {
+                console.error("Error fetching stats:", error);
+                logDebug(`Stats network error: ${error.message}`, true);
+            }
+
+            // 2. Fetch Questions
+            logDebug("Fetching questions...");
+            try {
+                const questionsResp = await fetch('http://127.0.0.1:5000/api/mentor/questions?t=' + Date.now(), {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                checkAuth(questionsResp);
+
+                if (questionsResp.ok) {
+                    const allQuestions = await questionsResp.json();
+                    logDebug(`Questions received: ${allQuestions.length}`);
+
+                    if (!Array.isArray(allQuestions)) {
+                        throw new Error("Invalid format received");
+                    }
+
+                    // Filter Urgent and General
+                    const urgentQuestions = allQuestions.filter(q => q.is_urgent);
+                    const generalQuestions = allQuestions.filter(q => !q.is_urgent);
+
+                    // Sort by bounty (descending) - same logic as all-questions page
+                    const sortByBounty = (a, b) => {
+                        const bountyA = parseInt(a.bounty) || 0;
+                        const bountyB = parseInt(b.bounty) || 0;
+                        return bountyB - bountyA;
+                    };
+
+                    urgentQuestions.sort(sortByBounty);
+                    generalQuestions.sort(sortByBounty);
+
+                    // Render Urgent Questions (Scrollable, no limit)
+                    const urgentContainer = document.getElementById('urgentQuestionsContainer');
+                    urgentContainer.innerHTML = '';
+                    if (urgentQuestions.length === 0) {
+                        urgentContainer.innerHTML = '<p style="padding: 2.5rem; text-align: center; color: var(--text-secondary); font-style: italic;">No urgent questions at the moment.</p>';
+                    } else {
+                        urgentQuestions.forEach((q, index) => {
+                            const style = `animation: fadeInUp 0.5s ease-out forwards; opacity: 0; animation-delay: ${index * 0.1}s`;
+                            const html = `
+                                <div style="display: flex; gap: 1rem; padding: 1.5rem; border-bottom: 1px solid var(--border-color); align-items: flex-start; transition: background 0.2s; ${style}">
+                                    <div class="avatar avatar-md" style="background-color: var(--card-bg); border: 1px solid #FFD700; color: #FFD700;">${q.author_initials || '??'}</div>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600; font-size: 1rem; margin-bottom: 0.25rem; color: #FFD700;">
+                                            <i data-lucide="zap" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i> 
+                                            ${q.title}
+                                            <span style="font-size: 0.75rem; background: #FFD700; color: #000; padding: 2px 6px; border-radius: 4px; margin-left: 8px;">${q.bounty} pts</span>
+                                        </div>
+                                        <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.75rem; line-height: 1.5;">${q.content || ''}</div>
+                                        <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.75rem; color: var(--text-tertiary);">
+                                            <span><i data-lucide="user" style="width:12px; height:12px; display:inline; vertical-align:middle;"></i> ${q.author || 'Unknown'}</span>
+                                            <span><i data-lucide="clock" style="width:12px; height:12px; display:inline; vertical-align:middle;"></i> ${q.time}</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary btn-sm" style="background: #FFD700; color: #000; border: none;" onclick="window.location.href='mentor-question-detail.html?id=${q.id}'">Answer Now</button>
+                                </div>
+                            `;
+                            urgentContainer.insertAdjacentHTML('beforeend', html);
+                        });
+                    }
+
+                    // Render Requests/General Questions (Scrollable, no limit)
+                    const questionsContainer = document.getElementById('questionsContainer');
+                    questionsContainer.innerHTML = '';
+                    if (generalQuestions.length === 0) {
+                        questionsContainer.innerHTML = '<p style="padding: 2.5rem; text-align: center; color: var(--text-secondary); font-style: italic;">No new unanswered questions.</p>';
+                    } else {
+                        generalQuestions.forEach((q, index) => {
+                            const style = `animation: fadeInUp 0.5s ease-out forwards; opacity: 0; animation-delay: ${index * 0.1}s`;
+                            const html = `
+                                <div style="display: flex; gap: 1rem; padding: 1.5rem; border-bottom: 1px solid var(--border-color); align-items: flex-start; ${style}">
+                                    <div class="avatar avatar-md" style="background-color: var(--card-bg); border: 1px solid var(--border-color);">${q.author_initials || '??'}</div>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 500; font-size: 1rem; margin-bottom: 0.25rem;">${q.title || 'Untitled'}</div>
+                                        <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.75rem; line-height: 1.5;">${q.content || ''}</div>
+                                        <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.75rem; color: var(--text-tertiary);">
+                                            <span><i data-lucide="user" style="width:12px; height:12px; display:inline; vertical-align:middle;"></i> ${q.author || 'Unknown'}</span>
+                                            <span><i data-lucide="clock" style="width:12px; height:12px; display:inline; vertical-align:middle;"></i> ${q.time}</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary btn-sm" onclick="window.location.href='mentor-question-detail.html?id=${q.id}'">Answer</button>
+                                </div>
+                            `;
+                            questionsContainer.insertAdjacentHTML('beforeend', html);
+                        });
+                    }
+
+                    // Render Recent Messages (Side Column) - Use general questions as fallback
+                    const recentMessagesFeed = document.getElementById('recentMessagesFeed');
+                    recentMessagesFeed.innerHTML = '';
+                    const recentActivity = generalQuestions.slice(0, 3);
+
+                    if (recentActivity.length === 0) {
+                        recentMessagesFeed.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">No recent messages.</p>';
+                    } else {
+                        recentActivity.forEach((q, index) => {
+                            const style = `animation: fadeInUp 0.5s ease-out forwards; opacity: 0; animation-delay: ${index * 0.1}s`;
+                            const html = `
+                                <div class="activity-item" style="align-items: center; ${style}">
+                                    <div class="avatar avatar-sm" style="background-color: var(--card-bg); border: 1px solid var(--border-color); width: 40px; height: 40px; font-size: 0.8rem; flex-shrink: 0;">${q.author_initials || '??'}</div>
+                                    <div style="flex: 1; min-width: 0;">
+                                        <div style="font-size: 0.9rem; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${q.author || 'Unknown'}</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${q.title || 'Untitled'}</div>
+                                        <div style="font-size: 0.7rem; color: var(--text-tertiary); margin-top: 0.1rem;">${q.time}</div>
+                                    </div>
+                                </div>
+                            `;
+                            recentMessagesFeed.insertAdjacentHTML('beforeend', html);
+                        });
+                    }
+
+                    lucide.createIcons();
+
+                } else {
+                    const errText = `Questions API Failed: ${questionsResp.status}`;
+                    logDebug(errText, true);
+                    console.error('Failed to load questions');
+                    document.getElementById('questionsContainer').innerHTML = `<p style="color:red; text-align:center; padding: 2rem;">${errText}</p>`;
+                }
+
+            } catch (error) {
+                console.error('Error fetching dashboard data:', error);
+                const errText = `Questions Network Error: ${error.message}`;
+                logDebug(errText, true);
+                document.getElementById('questionsContainer').innerHTML = `<p style="color:red; text-align:center; padding: 2rem;">${errText}</p>`;
+            }
+        });
+    </script>
+</body>
+
+</html>

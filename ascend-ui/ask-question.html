@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ASCEND</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/header-style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/include-components.js"></script>
+
+    <style>
+        /* Localized Premium Styles for Ask Question Page - MATCHING DASHBOARD THEME */
+        :root {
+            --primary-rgb: 77, 163, 255;
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .main-content {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Page Title with Gradient Shimmer */
+        .page-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            /* Match Dashboard headers */
+            font-size: 2.5rem !important;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right,
+                    #fff 20%,
+                    #4DA3FF 40%,
+                    #4DA3FF 60%,
+                    #fff 80%);
+            background-size: 200% auto;
+            color: #fff;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            letter-spacing: 1px;
+        }
+
+        .page-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        /* Glassmorphism Form Card */
+        .form-card {
+            background: rgba(30, 41, 59, 0.4);
+            /* Glass effect */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            /* Subtle border */
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease-out 0.2s forwards;
+            /* Staggered */
+            opacity: 0;
+            /* Start invisible */
+        }
+
+        /* Tips Highlight - Gradient Card */
+        .tips-highlight {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border: 1px solid rgba(77, 163, 255, 0.2);
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            gap: 1.25rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.6s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .tips-icon-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: rgba(77, 163, 255, 0.1);
+            border-radius: 12px;
+            color: var(--primary);
+            flex-shrink: 0;
+            box-shadow: 0 0 15px rgba(77, 163, 255, 0.15);
+        }
+
+        .form-label-premium {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        .form-subtext {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Premium Inputs */
+        .premium-input {
+            background: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 10px !important;
+            color: #fff !important;
+            transition: all 0.3s ease !important;
+            padding: 0.8rem 1rem !important;
+        }
+
+        .premium-input:focus {
+            border-color: var(--primary) !important;
+            background: rgba(255, 255, 255, 0.05) !important;
+            box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.15) !important;
+            outline: none;
+        }
+
+        .btn-premium {
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary.btn-premium {
+            background: var(--primary);
+            border: none;
+            box-shadow: 0 4px 14px rgba(77, 163, 255, 0.3);
+        }
+
+        .btn-primary.btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(77, 163, 255, 0.4);
+        }
+
+        .btn-secondary.btn-premium {
+            background: rgba(76, 202, 241, 0.05);
+            border: 1px solid rgba(58, 185, 236, 0.1);
+            color: var(--text-secondary);
+        }
+
+        .btn-secondary.btn-premium:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(77, 163, 255, 0.3);
+        }
+
+        /* Discussion Feed Styling */
+        .discussion-feed-section {
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 3rem;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.6s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+
+        .discussion-item {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            background: transparent;
+            border-radius: 8px;
+        }
+
+        .discussion-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateX(5px);
+        }
+
+        .discussion-item:last-child {
+            border-bottom: none;
+        }
+
+        .discussion-item h3 {
+            transition: color 0.3s ease;
+        }
+
+        .discussion-item:hover h3 {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem !important;
+            }
+
+            .form-card {
+                padding: 1.5rem;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Integrated Navigation Placeholder (Loads Sidebar and Header) -->
+    <div id="navigation-placeholder" data-src="dashboard-navigation.html"></div>
+
+    <!-- Main Content -->
+    <main class="main-layout">
+        <div class="page-container">
+            <!-- Corrected Margin and Layout -->
+            <div class="main-content">
+                <div class="page-header">
+                    <h1 class="page-title">Submit Your Career Question</h1>
+                    <p class="page-subtitle">Unlock expert insights by providing context about your background and the
+                        specific challenges you're looking to overcome.</p>
+                </div>
+
+                <div style="width: 100%;">
+                    <div class="form-card">
+                        <!-- Tips Highlight Section -->
+                        <div class="tips-highlight">
+                            <div class="tips-icon-box">
+                                <i data-lucide="lightbulb" style="width: 24px; height: 24px;"></i>
+                            </div>
+                            <div>
+                                <h3
+                                    style="margin-bottom: 0.5rem; font-size: 1.125rem; font-weight: 600; color: var(--text-primary); font-family: 'Orbitron', sans-serif;">
+                                    How to get the best advice</h3>
+                                <ul
+                                    style="font-size: 0.9375rem; color: var(--text-secondary); line-height: 1.6; padding-left: 1.25rem;">
+                                    <li>Clearly state your background and long-term career goals.</li>
+                                    <li>Provide specific context so mentors can give tailored, actionable advice.</li>
+                                    <li>Focus on one specific challenge or decision at a time.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Question Form -->
+                        <form id="questionForm">
+                            <!-- Target Career Role -->
+                            <div style="margin-bottom: 2.5rem;">
+                                <label class="form-label-premium" for="targetRole">Target Career Role</label>
+                                <span class="form-subtext">The specific position or professional path you are aiming
+                                    for.</span>
+                                <input type="text" id="targetRole" class="input premium-input"
+                                    placeholder="e.g., Senior Fullstack Developer, Product Design Lead" required>
+                            </div>
+
+                            <!-- Current Skills -->
+                            <div style="margin-bottom: 2.5rem;">
+                                <label class="form-label-premium">Core Competencies</label>
+                                <span class="form-subtext">What technical or soft skills do you currently bring to the
+                                    table?</span>
+
+                                <div id="skillsContainer"
+                                    style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
+                                    <div class="tag tag-removable"
+                                        style="padding: 6px 14px; border-radius: 8px; background: rgba(77, 163, 255, 0.1); border: 1px solid rgba(77, 163, 255, 0.2); color: #fff;">
+                                        <span>JavaScript</span>
+                                        <button type="button" class="tag-remove" onclick="this.parentElement.remove()"
+                                            style="color: #fff;">×</button>
+                                    </div>
+                                    <div class="tag tag-removable"
+                                        style="padding: 6px 14px; border-radius: 8px; background: rgba(77, 163, 255, 0.1); border: 1px solid rgba(77, 163, 255, 0.2); color: #fff;">
+                                        <span>React</span>
+                                        <button type="button" class="tag-remove" onclick="this.parentElement.remove()"
+                                            style="color: #fff;">×</button>
+                                    </div>
+                                    <div class="tag tag-removable"
+                                        style="padding: 6px 14px; border-radius: 8px; background: rgba(77, 163, 255, 0.1); border: 1px solid rgba(77, 163, 255, 0.2); color: #fff;">
+                                        <span>Node.js</span>
+                                        <button type="button" class="tag-remove" onclick="this.parentElement.remove()"
+                                            style="color: #fff;">×</button>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; gap: 0.75rem;">
+                                    <input type="text" id="skillInput" class="input premium-input"
+                                        placeholder="Add a skill and press Enter..." style="flex: 1;">
+                                    <button type="button" class="btn btn-secondary btn-premium"
+                                        style="height: 44px; white-space: nowrap;" onclick="addSkill()">+ Add
+                                        Skill</button>
+                                </div>
+                            </div>
+
+                            <!-- Your Question -->
+                            <div style="margin-bottom: 2.5rem;">
+                                <label class="form-label-premium" for="question">Detailed Question</label>
+                                <span class="form-subtext">Explain your situation and what specific guidance you
+                                    need.</span>
+                                <textarea id="question" class="input premium-input"
+                                    placeholder="What specific guidance are you seeking?"
+                                    style="min-height: 180px; padding: 1rem;" required></textarea>
+                            </div>
+
+                            <!-- Urgent / Bounty Section -->
+                            <div
+                                style="margin-bottom: 2.5rem; background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                    <div>
+                                        <label class="form-label-premium" style="margin-bottom: 0.25rem;">Mark as
+                                            Urgent</label>
+                                        <span class="form-subtext" style="margin-bottom: 0;">Get faster responses by
+                                            spending points.</span>
+                                    </div>
+                                    <label class="switch"
+                                        style="position: relative; display: inline-block; width: 50px; height: 26px;">
+                                        <input type="checkbox" id="urgentToggle" onchange="toggleBountyInput()">
+                                        <span class="slider round"
+                                            style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #334155; transition: .4s; border-radius: 34px;"></span>
+                                        <style>
+                                            .switch input {
+                                                opacity: 0;
+                                                width: 0;
+                                                height: 0;
+                                            }
+
+                                            .slider.round:before {
+                                                position: absolute;
+                                                content: "";
+                                                height: 18px;
+                                                width: 18px;
+                                                left: 4px;
+                                                bottom: 4px;
+                                                background-color: white;
+                                                transition: .4s;
+                                                border-radius: 50%;
+                                            }
+
+                                            input:checked+.slider {
+                                                background-color: var(--primary);
+                                            }
+
+                                            input:checked+.slider:before {
+                                                transform: translateX(24px);
+                                            }
+                                        </style>
+                                    </label>
+                                </div>
+
+                                <div id="bountyContainer" style="display: none; transition: all 0.3s ease;">
+                                    <label class="form-label-premium" for="bountyPoints">Bounty Points</label>
+                                    <div style="display: flex; gap: 1rem; align-items: center;">
+                                        <input type="number" id="bountyPoints" class="input premium-input"
+                                            placeholder="Ex: 20" min="10" style="width: 120px;">
+                                        <span style="color: var(--text-secondary); font-size: 0.9rem;">
+                                            Available Points: <strong id="userPointsDisplay"
+                                                style="color: var(--primary);">Loading...</strong>
+                                        </span>
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: var(--text-tertiary); margin-top: 0.5rem;">
+                                        Higher bounty questions appear at the top of the mentor's dashboard.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div
+                                style="display: flex; gap: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+                                <button type="submit" class="btn btn-primary btn-premium">Post Question to
+                                    Mentors</button>
+                                <button type="button" class="btn btn-secondary btn-premium"
+                                    onclick="window.location.href='dashboard.html'">Discard</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Success Message (hidden by default) -->
+                    <div id="successMessage"
+                        style="display: none; padding: 2rem; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 1.5rem; text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">✨</div>
+                        <h3 style="font-size: 1.5rem; font-weight: 700; color: #3DDC97; margin-bottom: 0.5rem;">Question
+                            Submitted Successfully!</h3>
+                        <p style="font-size: 1rem; color: var(--text-secondary); max-width: 400px; margin: 0 auto;">Our
+                            community of mentors has been notified. We'll let you know once you have a response.</p>
+                    </div>
+
+                    <!-- Recent Discussions Section -->
+                    <div class="discussion-feed-section">
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem;">
+                            <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">Recent
+                                Mentorship Discussions</h2>
+                            <a href="all-questions.html"
+                                style="font-size: 0.875rem; color: var(--primary); text-decoration: none; font-weight: 600;">View
+                                All →</a>
+                        </div>
+
+                        <div class="card"
+                            style="padding: 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.05);">
+                            <div id="discussionsContainer">
+                                <p
+                                    style="padding: 3rem; text-align: center; color: var(--text-secondary); font-size: 0.9375rem;">
+                                    Loading recent conversations...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- End main-content -->
+        </div> <!-- End page-container -->
+
+        <!-- Footer -->
+        <div id="footer-placeholder" data-src="dashboard-footer.html"></div>
+    </main>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script>
+        function addSkill() {
+            const input = document.getElementById('skillInput');
+            const skill = input.value.trim();
+
+            if (skill) {
+                const container = document.getElementById('skillsContainer');
+                const tag = document.createElement('div');
+                tag.className = 'tag tag-removable';
+                tag.innerHTML = `
+                    <span>${skill}</span>
+                    <button type="button" class="tag-remove" onclick="this.parentElement.remove()">×</button>
+                `;
+                container.appendChild(tag);
+                input.value = '';
+            }
+        }
+
+        // Allow Enter key to add skill
+        document.getElementById('skillInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addSkill();
+            }
+        });
+
+        let currentUserPoints = 0;
+
+        function toggleBountyInput() {
+            const isChecked = document.getElementById('urgentToggle').checked;
+            const container = document.getElementById('bountyContainer');
+            const bountyInput = document.getElementById('bountyPoints');
+
+            if (isChecked) {
+                container.style.display = 'block';
+                bountyInput.setAttribute('required', 'true');
+                fetchUserPoints();
+            } else {
+                container.style.display = 'none';
+                bountyInput.removeAttribute('required');
+                bountyInput.value = '';
+            }
+        }
+
+        async function fetchUserPoints() {
+            const token = localStorage.getItem('auth_token');
+            if (!token) return;
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/auth/status', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.authenticated) {
+                    currentUserPoints = data.user.points || 0;
+                    document.getElementById('userPointsDisplay').textContent = currentUserPoints;
+                }
+            } catch (e) {
+                console.error("Failed to fetch points", e);
+                document.getElementById('userPointsDisplay').textContent = 'Error';
+            }
+        }
+
+        // Initialize points on load just in case
+        document.addEventListener('DOMContentLoaded', fetchUserPoints);
+
+        // Form submission
+        document.getElementById('questionForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const token = localStorage.getItem('auth_token');
+            if (!token) {
+                alert('Please login to ask a question.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Collect data
+            const role = document.getElementById('targetRole').value;
+            const questionText = document.getElementById('question').value;
+            const isUrgent = document.getElementById('urgentToggle').checked;
+            const bounty = isUrgent ? parseInt(document.getElementById('bountyPoints').value) : 0;
+
+            // Validate Points
+            if (isUrgent) {
+                if (isNaN(bounty) || bounty <= 0) {
+                    alert("Please enter a valid bounty amount.");
+                    return;
+                }
+                if (bounty > currentUserPoints) {
+                    alert(`You only have ${currentUserPoints} points. Please lower your bounty.`);
+                    return;
+                }
+            }
+
+            // Collect skills
+            const skills = [];
+            document.querySelectorAll('#skillsContainer .tag span').forEach(span => {
+                skills.push(span.textContent);
+            });
+
+            // Construct payload
+            const title = `Question about ${role}`;
+            const content = `${questionText}\n\nTarget Role: ${role}\nCurrent Skills: ${skills.join(', ')}`;
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/api/questions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        title,
+                        content,
+                        is_urgent: isUrgent,
+                        bounty: bounty
+                    })
+                });
+
+                if (response.ok) {
+                    // Update local points if returned
+                    const resData = await response.json();
+                    if (resData.points_remaining !== undefined) {
+                        currentUserPoints = resData.points_remaining;
+                        document.getElementById('userPointsDisplay').textContent = currentUserPoints;
+                    }
+
+                    // Show success message
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+
+                    // Clear form
+                    e.target.reset();
+                    document.getElementById('skillsContainer').innerHTML = ''; // Clear skills
+                    toggleBountyInput(); // Reset toggle UI
+
+                    // Redirect to dashboard after 2 seconds based on role
+                    setTimeout(() => {
+                        const user = JSON.parse(localStorage.getItem('user'));
+                        const role = user ? user.role : 'student';
+                        if (role === 'admin') {
+                            window.location.href = 'admin-dashboard.html';
+                        } else if (role === 'mentor' || role === 'alumni') {
+                            window.location.href = 'mentor-dashboard.html';
+                        } else {
+                            window.location.href = 'dashboard.html';
+                        }
+                    }, 2000);
+                } else {
+                    const errorData = await response.json();
+                    alert(`Error: ${errorData.error || 'Failed to submit question'}`);
+                }
+            } catch (error) {
+                console.error('Error submitting question:', error);
+                alert('An error occurred. Please try again.');
+            }
+        });
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Fetch Recent Discussions
+        async function fetchRecentDiscussions() {
+            const token = localStorage.getItem('auth_token');
+            if (!token) return;
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/api/questions', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const questions = await response.json();
+                const container = document.getElementById('discussionsContainer');
+                if (!container) return;
+                container.innerHTML = '';
+
+                if (questions.length === 0) {
+                    container.innerHTML = '<p style="padding: 3rem; text-align: center; color: var(--text-secondary);">No discussions yet.</p>';
+                    return;
+                }
+
+                // Show only top 5 recent ones
+                questions.slice(0, 5).forEach(q => {
+                    const date = new Date(q.created_at).toLocaleDateString();
+                    const html = `
+                        <div class="discussion-item" onclick="window.location.href='question-detail.html?id=${q.id}'">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem;">
+                                <h3 style="font-size: 1.1rem; font-weight: 600; color: var(--text-primary);">${q.title}</h3>
+                                <span style="font-size: 0.8125rem; color: var(--text-tertiary);">${date}</span>
+                            </div>
+                            <p style="color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.5; margin-bottom: 1.25rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${q.content}</p>
+                            <div style="display: flex; align-items: center; gap: 1.25rem; font-size: 0.8125rem; color: var(--text-tertiary);">
+                                <div style="display: flex; align-items: center; gap: 0.35rem;">
+                                    <i data-lucide="message-square" style="width: 15px; height: 15px; color: var(--primary);"></i>
+                                    <span>${q.answers_count || 0} answers</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.35rem;">
+                                    <i data-lucide="user" style="width: 15px; height: 15px;"></i>
+                                    <span>${q.author || 'Anonymous'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('beforeend', html);
+                });
+                lucide.createIcons();
+
+            } catch (error) {
+                console.error('Error fetching discussions:', error);
+                const container = document.getElementById('discussionsContainer');
+                if (container) {
+                    container.innerHTML = '<p style="padding: 3rem; text-align: center; color: var(--error-color);">Failed to load discussions.</p>';
+                }
+            }
+        }
+
+        // Call on load
+        document.addEventListener('DOMContentLoaded', fetchRecentDiscussions);
+    </script>
+</body>
+
+</html>

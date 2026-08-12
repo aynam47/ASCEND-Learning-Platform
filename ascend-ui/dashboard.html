@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ASCEND</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/include-components.js"></script>
+    <style>
+        /* Custom Dashboard Header Styles & Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-content {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .header {
+            justify-content: flex-end;
+            position: fixed;
+            /* Reverted to original simple positioning */
+        }
+
+        .dashboard-nav-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: absolute;
+            left: 45%;
+            transform: translateX(-50%);
+            /* Reverted to transparent/original look */
+        }
+
+        .dashboard-nav-group .sidebar-nav-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent !important;
+            border: none !important;
+            margin: 0 !important;
+            white-space: nowrap;
+        }
+
+        .dashboard-nav-group .sidebar-nav-item:hover {
+            color: var(--text-primary);
+            transform: translateY(-2px);
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-nav-group .sidebar-nav-item.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Welcome Text Gradient Shimmer Animation */
+        .page-title {
+            background: linear-gradient(to right,
+                    #fff 20%,
+                    #4DA3FF 40%,
+                    #4DA3FF 60%,
+                    #fff 80%);
+            background-size: 200% auto;
+            color: #fff;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            display: inline-block;
+            /* Ensure gradient applies correctly */
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Staggered Animation Delays */
+        .stats-card,
+        .current-goal,
+        .mentor-card {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .stats-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .stats-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .stats-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .current-goal {
+            animation-delay: 0.4s;
+        }
+
+        .mentor-card:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+
+        .mentor-card:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .mentor-card:nth-child(3) {
+            animation-delay: 0.7s;
+        }
+
+        .mentor-card:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+
+        /* Enhanced Stats Cards - Compacted */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            /* Reduced min-width slightly */
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stats-card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            /* Slightly smaller radius */
+            padding: 1.25rem;
+            /* Reduced padding from 1.5rem */
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            /* Reduced gap */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-3px) scale(1.01);
+            /* Subtle hover */
+            background: rgba(30, 41, 59, 0.6);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats-card:hover::before {
+            opacity: 1;
+        }
+
+        .stats-card-icon {
+            width: 48px;
+            /* Reduced from 56px */
+            height: 48px;
+            /* Reduced from 56px */
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: transform 0.3s ease;
+        }
+
+        .stats-card:hover .stats-card-icon {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .stats-card-icon.blue {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+        }
+
+        .stats-card-icon.green {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
+        }
+
+        .stats-card-icon.purple {
+            background: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.1);
+        }
+
+        .stats-card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .stats-card-value {
+            font-size: 1.75rem;
+            /* Reduced from 2rem */
+            font-weight: 700;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .stats-card-label {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Enhanced Goal Section - Compacted */
+        .current-goal {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .current-goal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.4);
+        }
+
+        .current-goal::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .current-goal:hover::after {
+            opacity: 0.8;
+            background: radial-gradient(circle at center, rgba(37, 99, 235, 0.25) 0%, transparent 70%);
+        }
+
+        .current-goal-icon {
+            width: 45px;
+            /* Reduced from 64px */
+            height: 45px;
+            /* Reduced from 64px */
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+            flex-shrink: 0;
+        }
+
+        .current-goal-content {
+            flex: 1;
+            z-index: 1;
+        }
+
+        .current-goal-label {
+            color: #60a5fa;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .current-goal-text {
+            color: #fff;
+            font-size: 1.15rem;
+            /* Reduced */
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .current-goal .btn-outline {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            padding: 0.5rem 1rem;
+            /* Reduced padding */
+            font-size: 0.875rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .current-goal .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(77, 163, 255, 0.4);
+        }
+
+        /* Enhanced Section Headers */
+        .section-header {
+            margin-bottom: 1rem;
+            /* Compacted */
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            /* Compacted */
+            font-weight: 600;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-subtitle {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-top: 2px;
+            padding-left: 0;
+            /* Align with left or remove padding */
+            margin-left: 28px;
+            /* Indent under icon */
+        }
+
+        /* Enhanced Mentor Cards */
+        .mentor-card {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            background: rgba(30, 41, 59, 0.3) !important;
+            border: 1px solid rgba(255, 255, 255, 0.05) !important;
+            border-radius: 12px !important;
+            padding: 1.25rem !important;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mentor-card:hover {
+            background: rgba(30, 41, 59, 0.6) !important;
+            border-color: rgba(96, 165, 250, 0.3) !important;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .mentor-card .avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #475569, #334155);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .mentor-card button {
+            transition: all 0.2s;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .mentor-card .btn-outline {
+            border: 1px solid rgba(96, 165, 250, 0.5);
+            color: #60a5fa;
+            background: transparent;
+        }
+
+        .mentor-card .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .mentor-card .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
+            border: none;
+        }
+
+        .mentor-card .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        /* Scrollbar Styling for Mentor List */
+        #mentorsContainer::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #mentorsContainer::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 3px;
+        }
+
+        #mentorsContainer::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        #mentorsContainer::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+                <i data-lucide="zap" style="width: 25px; height: 25px; fill: #4DA3FF; color: #4DA3FF;"></i>
+            </div>
+            <div class="sidebar-logo-text">ASCEND</div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="ask-question.html" class="sidebar-nav-item">
+                <i data-lucide="message-circle" style="width: 20px; height: 20px; stroke-width: 1.5;"></i>
+                <span>Ask Questions</span>
+            </a>
+            <a href="mentees.html" class="sidebar-nav-item">
+                <i data-lucide="user-check" style="width: 20px; height: 20px; stroke-width: 1.5;"></i>
+
+                <span>My Mentors</span>
+            </a>
+            <a href="career-exploration.html" class="sidebar-nav-item">
+                <i data-lucide="compass" style="width: 20px; height: 20px; stroke-width: 1.5;"></i>
+                <span>RoadMaps</span>
+            </a>
+            <a href="My-Mentor.html" class="sidebar-nav-item">
+                <i data-lucide="graduation-cap" style="width: 20px; height: 20px; stroke-width: 1.5;"></i>
+                <span>All Mentors</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-nav-item" id="collapseBtn">
+                <i data-lucide="chevron-left" style="width: 20px; height: 20px; stroke-width: 1.5;"></i>
+                <span>Collapse</span>
+            </div>
+
+            <a href="login.html" class="sidebar-nav-item" id="logoutBtn">
+                <i data-lucide="log-out" style="width: 20px; height: 20px; stroke-width: 1.5;"></i>
+                <span>Sign Out</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="dashboard-nav-group">
+            <a href="dashboard.html" class="sidebar-nav-item active">
+                <i data-lucide="layout-dashboard" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="contact.html" class="sidebar-nav-item ">
+                <i data-lucide="mail" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+                <span>Contact Us</span>
+            </a>
+            <a href="about.html" class="sidebar-nav-item ">
+                <i data-lucide="info" style="width: 18px; height: 18px; stroke-width: 2;"></i>
+                <span>About Us</span>
+            </a>
+            <div class="sidebar-nav-item"
+                style="cursor: default; border: 1px solid rgba(255, 215, 0, 0.2); background: rgba(255, 215, 0, 0.05) !important;">
+                <i data-lucide="star"
+                    style="width: 18px; height: 18px; stroke-width: 2; color: #FFD700; fill: rgba(255, 215, 0, 0.5);"></i>
+                <span style="color: #FFD700; font-weight: 600;" id="headerPoints">...</span>
+                <span style="font-size: 0.75em; margin-left: 4px; color: var(--text-tertiary);">PTS</span>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1.5rem;">
+            <button onclick="window.location.href='student-messages.html'"
+                style="background: none; border: none; color: #ffffff; cursor: pointer; padding: 0.5rem; display: flex; align-items: center; transition: color 0.2s;">
+                <i data-lucide="message-square" style="width: 20px; height: 20px;"></i>
+            </button>
+
+            <div class="header-user" onclick="window.location.href='profile.html'" style="cursor: pointer;">
+                <div class="header-user-info">
+                    <div class="header-user-name">Loading...</div>
+                    <div class="header-user-role">Student</div>
+                </div>
+                <div class="avatar avatar-md"></div>
+            </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-layout">
+        <div class="page-container">
+            <div class="main-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">Welcome, Alex</h1>
+                        <p class="page-subtitle">Continue your career journey with personalized guidance.</p>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stats-card" onclick="window.location.href='student-my-questions.html'">
+                        <div class="stats-card-icon blue">
+                            <i data-lucide="message-square" style="width: 24px; height: 24px; stroke-width: 1.5;"></i>
+                        </div>
+                        <div class="stats-card-content">
+                            <div class="stats-card-value" id="statQuestions">0</div>
+                            <div class="stats-card-label">Questions Submitted</div>
+                        </div>
+                    </div>
+
+                    <div class="stats-card" onclick="window.location.href='student-mentor-responses.html'">
+                        <div class="stats-card-icon green">
+                            <i data-lucide="mail" style="width: 24px; height: 24px; stroke-width: 1.5;"></i>
+                        </div>
+                        <div class="stats-card-content">
+                            <div class="stats-card-value" id="statResponses">0</div>
+                            <div class="stats-card-label">Mentor Responses</div>
+                        </div>
+                    </div>
+
+                    <div class="stats-card">
+                        <div class="stats-card-icon purple">
+                            <i data-lucide="users" style="width: 24px; height: 24px; stroke-width: 1.5;"></i>
+                        </div>
+                        <div class="stats-card-content">
+                            <div class="stats-card-value" id="statConnections">0</div>
+                            <div class="stats-card-label">Connections</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Goal -->
+                <div class="current-goal">
+                    <div class="current-goal-icon">
+                        <i data-lucide="target" style="width: 24px; height: 24px; stroke-width: 1.5;"></i>
+                    </div>
+                    <div class="current-goal-content">
+                        <div class="current-goal-label">CURRENT GOAL</div>
+                        <div class="current-goal-text" id="dashboardGoalText">Loading...</div>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="window.location.href='profile.html#goal'">Edit
+                        Goal</button>
+                </div>
+
+
+                <!-- Recommended Mentors & Recent Activity -->
+                <div class="dashboard-grid">
+                    <!-- Recommended Mentors -->
+                    <div>
+                        <div class="section-header">
+                            <div>
+                                <div class="section-title">
+                                    <i data-lucide="users"
+                                        style="width: 20px; height: 20px; stroke-width: 1.5; display: inline-block; vertical-align: middle; margin-right: 8px;"></i>
+                                    Recommended Mentors
+                                </div>
+                                <div class="section-subtitle">Mentors matched to your career goals</div>
+                            </div>
+                        </div>
+
+                        <div id="mentorsContainer" style="max-height: 300px; overflow-y: auto; padding-right: 5px;">
+                            <p style="color: var(--text-secondary); padding: 20px; text-align: center;">Loading
+                                mentors...</p>
+                        </div>
+                    </div>
+
+                    <!-- Saved Roadmaps 
+                    <div>
+                        <div class="section-header">
+                            <div>
+                                <div class="section-title">
+                                    <i data-lucide="map"
+                                        style="width: 20px; height: 20px; stroke-width: 1.5; display: inline-block; vertical-align: middle; margin-right: 8px;"></i>
+                                    Saved Roadmaps
+                                </div>
+                                <div class="section-subtitle">Roadmaps you're currently following</div>
+                            </div>
+                        </div>
+
+                        <div id="savedRoadmapsContainer">
+                            <p style="color: var(--text-secondary); padding: 20px; text-align: center;">Loading
+                                roadmaps...</p>
+                        </div>
+                    </div> -->
+                </div>
+
+            </div> <!-- End page-container -->
+
+            <!-- Footer -->
+            <div id="footer-placeholder" data-src="dashboard-footer.html"></div>
+    </main>
+
+    <div id="systemStatus"
+        style="position: fixed; bottom: 20px; right: 20px; background: rgba(0,0,0,0.9); border: 1px solid #333; color: #0f0; padding: 15px; font-family: monospace; font-size: 12px; z-index: 9999; width: 300px; border-radius: 8px;">
+        <h3 style="margin: 0 0 10px 0; color: #fff; border-bottom: 1px solid #333; padding-bottom: 5px;">System
+            Diagnostics</h3>
+        <div id="statusLog">Initializing Dashboard...</div>
+        <button onclick="this.parentElement.style.display='none'"
+            style="position: absolute; top: 5px; right: 5px; background: none; border: none; color: #fff; cursor: pointer;">x</button>
+    </div>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/auth-guard.js"></script>
+
+    <script>
+        lucide.createIcons();
+
+        async function requestMentorship(mentorId, mentorName) {
+            const token = localStorage.getItem('auth_token');
+            const message = prompt(`Send a mentorship request to ${mentorName}? Enter a short message:`, "I'd like to learn from your experience.");
+
+            if (!message) return;
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/api/mentorship/request', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ mentor_id: mentorId, message: message })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    alert('Request sent successfully!');
+                } else {
+                    alert(data.error || 'Failed to send request');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred');
+            }
+        }
+
+        function logStatus(msg, type = 'info') {
+            const log = document.getElementById('statusLog');
+            if (log) {
+                const color = type === 'error' ? 'red' : (type === 'success' ? '#0f0' : '#ccc');
+                log.innerHTML += `<div style="color: ${color}; margin-top: 4px;">> ${msg}</div>`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const token = localStorage.getItem('auth_token');
+            const user = localStorage.getItem('user');
+
+            logStatus("Checking LocalStorage...");
+            logStatus("Token: " + (token ? "PRESENT" : "MISSING"), token ? 'success' : 'error');
+            logStatus("User: " + (user ? "PRESENT" : "MISSING"), user ? 'success' : 'error');
+
+            if (!token) {
+                logStatus("No token found, redirecting to login", 'error');
+                return;
+            }
+
+            try {
+                logStatus("Fetching Dashboard Data...");
+                const response = await fetch('http://127.0.0.1:5000/api/dashboard', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                logStatus("API Status: " + response.status, response.ok ? 'success' : 'error');
+
+                if (response.ok) {
+                    const data = await response.json();
+
+                    // Update User Name
+                    const pageTitle = document.querySelector('.page-title');
+                    if (pageTitle) pageTitle.textContent = `Welcome, ${data.user_name}`;
+
+                    // Update Header User Profile
+                    const headerName = document.querySelector('.header-user-name');
+                    if (headerName) headerName.textContent = data.user_name;
+
+                    // Update Points
+                    const headerPoints = document.getElementById('headerPoints');
+                    if (headerPoints && data.points !== undefined) headerPoints.textContent = data.points;
+
+                    const headerAvatar = document.querySelector('.header-user .avatar');
+                    if (headerAvatar && data.user_name) {
+                        const parts = data.user_name.trim().split(' ');
+                        let initials = parts[0][0];
+                        if (parts.length > 1) {
+                            initials += parts[1][0];
+                        }
+                        headerAvatar.textContent = initials.toUpperCase();
+                    }
+
+                    // Update Stats
+                    const statQuestions = document.getElementById('statQuestions');
+                    if (statQuestions) statQuestions.textContent = data.stats.questions;
+
+                    const statResponses = document.getElementById('statResponses');
+                    if (statResponses) statResponses.textContent = data.stats.responses;
+
+                    const statConnections = document.getElementById('statConnections');
+                    if (statConnections) statConnections.textContent = data.stats.connections;
+
+                    // Update Goal
+                    const goalText = document.getElementById('dashboardGoalText');
+                    if (goalText) goalText.textContent = data.current_goal;
+
+                    localStorage.setItem('ascend_current_goal', data.current_goal); // Sync
+
+                    // Render Mentors
+                    const mentorsContainer = document.getElementById('mentorsContainer');
+                    if (mentorsContainer) {
+                        mentorsContainer.innerHTML = '';
+                        if (data.mentors.length === 0) {
+                            mentorsContainer.innerHTML = '<p style="padding: 20px; text-align: center; color: var(--text-secondary);">No mentors found.</p>';
+                        } else {
+                            data.mentors.forEach(m => {
+                                const initials = (m.name || "??").substring(0, 2).toUpperCase();
+                                const html = `
+                                    <div class="mentor-card">
+                                        <div class="avatar avatar-md">${initials}</div>
+                                        <div style="flex: 1;">
+                                            <div style="font-weight: 600;">${m.name}</div>
+                                            <div style="font-size: 0.85rem; color: var(--text-secondary);">${m.role} at ${m.company}</div>
+                                        </div>
+                                        <div style="display: flex; gap: 5px;">
+                                            <button class="btn btn-sm btn-outline" onclick="requestMentorship(${m.id}, '${m.name.replace(/'/g, "\\'")}')">Request</button>
+                                            <button class="btn btn-sm btn-secondary" onclick="window.location.href='student-messages.html?partner_id=${m.id}'">Message</button>
+                                        </div>
+                                    </div>
+                                `;
+                                mentorsContainer.insertAdjacentHTML('beforeend', html);
+                            });
+                        }
+                    }
+
+                    // Render Saved Roadmaps (Mock data for now)
+                    const roadmapsContainer = document.getElementById('savedRoadmapsContainer');
+                    if (roadmapsContainer) {
+                        roadmapsContainer.innerHTML = '';
+
+                        const savedRoadmaps = [
+                            { title: "Frontend Masterclass", creator: "Dr. Sarah Chen", progress: 65 },
+                            { title: "Backend Architecture", creator: "Michael Torres", progress: 30 }
+                        ];
+
+                        savedRoadmaps.forEach(r => {
+                            const html = `
+                                <div class="activity-item" onclick="window.location.href='career-exploration.html?tab=roadmaps'" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                                    <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="font-weight: 600; font-size: 0.9rem;">${r.title}</div>
+                                        <div style="font-size: 0.75rem; color: var(--text-tertiary);">by ${r.creator}</div>
+                                    </div>
+                                    <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden;">
+                                        <div style="width: ${r.progress}%; height: 100%; background: var(--primary); border-radius: 10px;"></div>
+                                    </div>
+                                    <div style="font-size: 0.7rem; color: var(--text-secondary);">${r.progress}% Complete</div>
+                                </div>
+                            `;
+                            roadmapsContainer.insertAdjacentHTML('beforeend', html);
+                        });
+                    }
+                }
+            } catch (error) {
+                console.error('Error fetching dashboard data:', error);
+                logStatus("Fetch Exception: " + error.message, 'error');
+            }
+        });
+    </script>
+</body>
+
+</html>
